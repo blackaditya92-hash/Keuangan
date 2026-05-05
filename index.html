@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Finance Tracker</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, select, button { margin: 5px 0; padding: 8px; width: 100%; }
+    button { background: green; color: white; border: none; }
+  </style>
+</head>
+<body>
+
+<h2>Catat Keuangan</h2>
+
+<input type="date" id="tanggal">
+<select id="tipe">
+  <option>Pemasukan</option>
+  <option>Pengeluaran</option>
+</select>
+<input type="text" id="kategori" placeholder="Kategori">
+<input type="number" id="jumlah" placeholder="Jumlah">
+<input type="text" id="catatan" placeholder="Catatan">
+
+<button onclick="kirimData()">Simpan</button>
+
+<h3>Data:</h3>
+<pre id="output"></pre>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyOhFQLBAgsu10ZSAcnpR_vNQTHwYx-fGZUt1_I8yqRnVTA4xp-7jXm6498lGi_qsx6uQ/exec";
+
+function kirimData() {
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      tanggal: document.getElementById("tanggal").value,
+      tipe: document.getElementById("tipe").value,
+      kategori: document.getElementById("kategori").value,
+      jumlah: document.getElementById("jumlah").value,
+      catatan: document.getElementById("catatan").value
+    })
+  }).then(() => {
+    alert("Data tersimpan!");
+    loadData();
+  });
+}
+
+function loadData() {
+  fetch(API_URL)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("output").innerText =
+        JSON.stringify(data, null, 2);
+    });
+}
+
+loadData();
+</script>
+
+</body>
+</html>
